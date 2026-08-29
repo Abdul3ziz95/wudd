@@ -1,278 +1,511 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>وُدّ — دفتر ذكريات العطاء</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<title>وُدّ — دفتر ذكريات المحبة والإخاء</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#FAF6EF; --card:#fff; --ink:#3E3226; --muted:#9a8a74;
-  --gold:#C9A227; --green:#5F7A5A; --soft:#F1E8D8; --line:#eee2cc;
-}
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Tajawal',sans-serif}
-body{background:#e9dfcc}
-.app{max-width:430px;margin:0 auto;min-height:100dvh;background:var(--bg);
-     padding:16px 16px 115px;position:relative;box-shadow:0 0 40px rgba(0,0,0,.12)}
+:root{--bg:#FAF6EF;--card:#fff;--ink:#33291D;--muted:#6B5B46;--gold:#C9A227;--green:#5F7A5A;--soft:#F1E8D8;--line:#E7DCC4}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+html{font-size:17px}body{background:#e9dfcc;font-size:17px;line-height:1.6}
+.app{max-width:430px;margin:0 auto;min-height:100dvh;background:var(--bg);padding:16px 16px 120px;position:relative;box-shadow:0 0 40px rgba(0,0,0,.12)}
 header{display:flex;justify-content:space-between;align-items:center;padding:4px 2px 12px}
 .brand{display:flex;gap:12px;align-items:center}
-.logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,#fff,#f1e6cf);
-      display:grid;place-items:center;box-shadow:0 3px 10px rgba(62,50,38,.12)}
-h1{font-size:26px;font-weight:800;color:var(--ink)}
-.tag{font-size:12px;color:var(--muted)}
-.icon-btn{background:#fff;border:1px solid var(--line);border-radius:12px;width:42px;height:42px;
-          font-size:18px;cursor:pointer}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;
-      box-shadow:0 2px 10px rgba(62,50,38,.05);margin-bottom:10px}
-.sec{margin:18px 4px 10px;font-weight:800;color:var(--ink);display:flex;
-     justify-content:space-between;align-items:center;font-size:16px}
-.muted{color:var(--muted);font-size:12.5px}
-.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700}
-.b-rec{background:#eef4ec;color:var(--green)} .b-giv{background:#faf3dd;color:#a3821a}
-.chip{padding:6px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);
-      font-size:13px;cursor:pointer;color:var(--ink)}
+.logo{width:56px;height:56px;border-radius:16px;background:linear-gradient(145deg,#fff,#f1e6cf);display:grid;place-items:center;box-shadow:0 3px 10px rgba(62,50,38,.12)}
+h1{font-size:30px;font-weight:900;color:var(--ink)}.tag{font-size:14px;color:var(--muted);font-weight:600}
+.icon-btn{background:#fff;border:1px solid var(--line);border-radius:12px;width:46px;height:46px;font-size:20px;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 16px;box-shadow:0 2px 10px rgba(62,50,38,.05);margin-bottom:10px}
+.sec{margin:20px 4px 10px;font-weight:800;color:var(--ink);display:flex;justify-content:space-between;align-items:center;font-size:19px}
+.muted{color:var(--muted);font-size:14.5px;font-weight:600}
+.badge{display:inline-block;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:800;white-space:nowrap}
+.b-rec{background:#eef4ec;color:var(--green)}.b-giv{background:#faf3dd;color:#a3821a}
+.chip{padding:7px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:15px;font-weight:700;cursor:pointer;color:var(--ink)}
 .chip.active{background:var(--green);color:#fff;border-color:var(--green)}
+.chip.mini{padding:4px 12px;font-size:13px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.mem-head{display:flex;gap:10px;align-items:center}
-.mem-ico{width:44px;height:44px;border-radius:14px;background:var(--soft);display:grid;
-         place-items:center;font-size:20px;flex-shrink:0}
-.mem-title{font-weight:800;color:var(--ink);font-size:15px}
-.del{margin-inline-start:auto;background:none;border:none;cursor:pointer;font-size:15px;opacity:.45}
-.del:hover{opacity:1}
-.empty{text-align:center;padding:36px 10px;color:var(--muted)}
-.empty .big{font-size:44px;display:block;margin-bottom:10px}
-.btn{background:var(--green);color:#fff;border:none;border-radius:14px;padding:12px 20px;
-     font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
-.btn.gold{background:var(--gold)} .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
-.btn.wide{width:100%}
-.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;
-  background:#fff;border-top:1px solid var(--line);display:flex;border-radius:20px 20px 0 0;z-index:20}
-.bottom-nav button{flex:1;background:none;border:none;padding:10px 0 12px;cursor:pointer;
-  color:var(--muted);font-family:inherit;font-size:11.5px;font-weight:700}
-.bottom-nav button span{display:block;font-size:19px;margin-bottom:2px}
+.mem-head{display:flex;gap:11px;align-items:flex-start}
+.mem-ico{width:48px;height:48px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:23px;flex-shrink:0}
+.mem-title{font-weight:800;color:var(--ink);font-size:18px;line-height:1.4}
+.del{background:none;border:none;cursor:pointer;font-size:17px;opacity:.55}.del:hover{opacity:1}
+.empty{text-align:center;padding:36px 10px;color:var(--muted);font-size:16px;font-weight:600}
+.empty .big{font-size:48px;display:block;margin-bottom:10px}
+.btn{background:var(--green);color:#fff;border:none;border-radius:14px;padding:12px 20px;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;margin-bottom:8px}
+.btn.gold{background:var(--gold)}.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.wide{width:100%}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-top:1px solid var(--line);display:flex;border-radius:20px 20px 0 0;z-index:20}
+.bottom-nav button{flex:1;background:none;border:none;padding:9px 0 11px;cursor:pointer;color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:800}
+.bottom-nav button span{display:block;font-size:21px;margin-bottom:2px}
 .bottom-nav button.active{color:var(--green)}
-#fab{position:fixed;bottom:92px;right:max(18px,calc(50vw - 215px + 18px));width:58px;height:58px;
-  border-radius:50%;border:none;background:linear-gradient(145deg,#d9b23a,#b28d1c);color:#fff;
-  font-size:30px;cursor:pointer;box-shadow:0 6px 18px rgba(178,141,28,.4);z-index:20}
-.overlay{position:fixed;inset:0;background:rgba(40,30,20,.45);display:none;align-items:center;
-  justify-content:center;z-index:50;padding:14px}
+#fab{position:fixed;bottom:96px;right:max(18px,calc(50vw - 215px + 18px));width:60px;height:60px;border-radius:50%;border:none;background:linear-gradient(145deg,#d9b23a,#b28d1c);color:#fff;font-size:32px;cursor:pointer;box-shadow:0 6px 18px rgba(178,141,28,.4);z-index:20}
+.overlay{position:fixed;inset:0;background:rgba(40,30,20,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:14px}
 .overlay.open{display:flex}
-.modal{width:min(94vw,400px);background:#fff;border-radius:22px;padding:18px;max-height:88vh;overflow:auto}
-.modal h3{color:var(--ink);margin-bottom:14px;font-size:18px}
-label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin:10px 0 5px}
-input,select,textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);
-  background:#fbf7ee;font-family:inherit;font-size:14px;color:var(--ink)}
+.modal{width:min(94vw,410px);background:#fff;border-radius:22px;padding:18px;max-height:88vh;overflow:auto}
+.modal h3{color:var(--ink);margin-bottom:12px;font-size:20px;font-weight:900}
+label{display:block;font-size:15px;font-weight:800;color:var(--ink);margin:11px 0 5px}
+input,select,textarea{width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:#fbf7ee;font-family:inherit;font-size:16px;font-weight:600;color:var(--ink)}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green)}
 .seg{display:flex;gap:6px}
-.seg button{flex:1;padding:10px 0;border-radius:12px;border:1px solid var(--line);background:#fff;
-  cursor:pointer;font-family:inherit;font-weight:700;font-size:13px;color:var(--muted)}
+.seg button{flex:1;padding:11px 0;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;font-family:inherit;font-weight:800;font-size:15px;color:var(--muted)}
 .seg button.active{background:var(--soft);color:var(--ink);border-color:var(--gold)}
-.bar{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:5px}
+.bar{height:9px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:5px}
 .bar i{display:block;height:100%;background:var(--gold);border-radius:99px}
 .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
-.stat b{font-size:22px;color:var(--ink);display:block}
-#toast{position:fixed;bottom:125px;left:50%;transform:translateX(-50%);background:var(--ink);
-  color:#fff;padding:10px 22px;border-radius:999px;font-size:14px;opacity:0;transition:.3s;z-index:99;pointer-events:none}
+.stat b{font-size:27px;color:var(--ink);display:block;font-weight:900}
+#toast{position:fixed;bottom:130px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 24px;border-radius:999px;font-size:16px;font-weight:700;opacity:0;transition:.3s;z-index:99;pointer-events:none}
 #toast.show{opacity:1}
 .person-card{display:flex;align-items:center;gap:12px;cursor:pointer}
-.avatar{width:46px;height:46px;border-radius:50%;background:var(--green);color:#fff;display:grid;
-  place-items:center;font-weight:800;font-size:18px;flex-shrink:0}
+.avatar{width:50px;height:50px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:900;font-size:21px;flex-shrink:0}
+#cardImg,#shImg{width:100%;border-radius:14px;border:1px solid var(--line);background:var(--soft)}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(85vw,330px);background:var(--bg);z-index:60;transform:translateX(105%);transition:.3s;padding:18px;overflow:auto;box-shadow:-6px 0 24px rgba(0,0,0,.15)}
+.drawer.open{transform:translateX(0)}
+#drawerOverlay{position:fixed;inset:0;background:rgba(40,30,20,.45);z-index:55;display:none}
+#drawerOverlay.open{display:block}
 </style>
 </head>
 <body>
 <div class="app">
   <header>
     <div class="brand">
-      <!-- لاستخدام الأيقونة المولّدة: احفظها باسم logo.png بجانب هذا الملف واستبدل الـ svg بـ <img src="logo.png" width="34"> -->
-      <div class="logo"><svg viewBox="0 0 64 64" width="32" height="32">
+      <div class="logo"><svg viewBox="0 0 64 64" width="36" height="36">
         <rect x="10" y="28" width="44" height="28" rx="6" fill="#e8dcc3"/>
         <rect x="7" y="19" width="50" height="12" rx="5" fill="#f4ead6"/>
         <rect x="28" y="19" width="8" height="37" fill="#c9a227"/>
         <path d="M32 19c-3-9-15-10-15-2 0 5 9 4 15 2zm0 0c3-9 15-10 15-2 0 5-9 4-15 2z" fill="#5f7a5a"/>
       </svg></div>
-      <div><h1>وُدّ</h1><div class="tag">دفتر ذكريات العطاء 🌿</div></div>
+      <div><h1>وُدّ</h1><div class="tag">دفتر ذكريات المحبة والإخاء 🌿</div></div>
     </div>
-    <button class="icon-btn" id="settingsBtn">⚙️</button>
+    <button class="icon-btn" id="menuBtn">☰</button>
   </header>
 
   <section id="screen-home"></section>
   <section id="screen-mem" style="display:none"></section>
-  <section id="screen-people" style="display:none"></section>
+  <section id="screen-cards" style="display:none"></section>
+  <section id="screen-occ" style="display:none">
+    <div class="card" style="background:linear-gradient(145deg,#fff,#f6efdd)">
+      <div style="font-weight:900;font-size:18px;color:var(--ink)">📅 المناسبات</div>
+      <div class="muted">هنا تُضاف المناسبات الجديدة فقط، وتبقى هداياها محفوظة بعد انتهائها</div>
+    </div>
+    <label style="margin-top:0">المناسبة</label><select id="o-cat"></select>
+    <div class="row" style="margin-top:6px">
+      <input id="nc-name" placeholder="اسم مناسبة جديد..." style="flex:1">
+      <button class="btn ghost" id="nc-add" style="margin-bottom:0">＋ إضافة</button>
+    </div>
+    <label>التاريخ</label><input id="o-date" type="date">
+    <label>وصف المناسبة (اختياري)</label><input id="o-desc" placeholder="مثال: حفلة في بيت الجد...">
+    <button class="btn wide" id="o-add" style="margin-top:10px">＋ إضافة المناسبة</button>
+    <div class="sec">مناسباتك</div>
+    <div id="occ-list"></div>
+  </section>
+  <section id="screen-occd" style="display:none"></section>
+  <section id="screen-add" style="display:none"></section>
+  <section id="screen-memd" style="display:none"></section>
+  <section id="screen-people" style="display:none">
+    <div class="card" style="background:linear-gradient(145deg,#fff,#f6efdd)">
+      <div style="font-weight:900;font-size:18px;color:var(--ink)">👥 الأشخاص</div>
+      <div class="muted">أضف أحبّتك وابحث وفلتر حسب العلاقة</div>
+    </div>
+    <label style="margin-top:0">الاسم</label><input id="p-name" placeholder="مثال: أمي، خالد...">
+    <label>العلاقة</label>
+    <select id="p-rel"><option>عائلة</option><option>صديق</option><option>زوج / زوجة</option><option>زميل</option><option>جار</option><option>أخرى</option></select>
+    <button class="btn wide" id="p-save" style="margin-top:10px">＋ إضافة الشخص</button>
+    <input id="p-search" placeholder="🔍 ابحث عن شخص..." style="margin-top:14px">
+    <div class="row" id="p-filters" style="margin-top:10px"></div>
+    <div id="p-list"></div>
+  </section>
   <section id="screen-stats" style="display:none"></section>
 
   <button id="fab">＋</button>
   <nav class="bottom-nav">
     <button data-screen="home" class="active"><span>🏠</span>الرئيسية</button>
     <button data-screen="mem"><span>🕰️</span>الذكريات</button>
-    <button data-screen="people"><span>👥</span>الأشخاص</button>
+    <button data-screen="cards"><span>🎴</span>البطاقات</button>
+    <button data-screen="occ"><span>📅</span>المناسبات</button>
     <button data-screen="stats"><span>📊</span>إحصائيات</button>
   </nav>
 </div>
 
-<!-- نافذة إضافة لمسة -->
-<div class="overlay" id="memModal"><div class="modal">
-  <h3>✨ سجّل لمسة جديدة</h3>
-  <label>نوع اللمسة</label>
-  <div class="seg" id="segType">
-    <button data-t="gift" class="active">🎁 هدية</button>
-    <button data-t="word">✍️ كلمة</button>
-    <button data-t="moment">💫 موقف</button>
+<!-- القائمة الجانبية -->
+<div id="drawerOverlay"></div>
+<aside class="drawer" id="drawer">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <h3 style="font-size:21px;font-weight:900;color:var(--ink)">☰ القائمة</h3>
+    <button class="icon-btn" id="drawerClose">✖</button>
   </div>
-  <label>الاتجاه</label>
-  <div class="seg" id="segDir">
-    <button data-d="received" class="active">🤲 أُهديت لي</button>
-    <button data-d="given">💝 أهديتُها</button>
-  </div>
-  <label>الشخص</label>
-  <select id="m-person"></select>
-  <div class="row" style="margin-top:6px">
-    <input id="qp-name" placeholder="شخص جديد؟ اكتب اسمه هنا" style="flex:1">
-    <button class="btn ghost" id="qp-add">إضافة</button>
-  </div>
-  <label>الوصف (مثال: شال صوفي، رسالة تهنئة...)</label>
-  <input id="m-title" placeholder="ماذا كانت اللمسة؟">
-  <label>المناسبة</label>
-  <input id="m-occ" placeholder="عيد ميلاد، تخرج، بدون مناسبة...">
-  <label>التاريخ</label>
-  <input id="m-date" type="date">
-  <label>القيمة المادية (اختياري)</label>
-  <input id="m-value" type="number" placeholder="اتركه فارغًا إن لم ترد">
-  <label>ملاحظة من القلب (اختياري)</label>
-  <textarea id="m-note" rows="2" placeholder="تفاصيل تجعلك تبتسم لاحقًا..."></textarea>
+  <button class="btn wide" id="peoplePageBtn">👥 أشخاص</button>
+  <div class="sec" style="margin-top:6px">⚙️ الإعدادات</div>
+  <button class="btn ghost wide" id="calBtn">📅 التقويم: ميلادي</button>
+  <button class="btn ghost wide" id="genderBtn">👤 الصيغة: ذكر</button>
+  <button class="btn ghost wide" id="optValueBtn">💰 القيم المادية: مخفية</button>
+  <button class="btn ghost wide" id="optNotifBtn">🔔 إشعارات الذكريات: متوقفة</button>
+  <button class="btn ghost wide" id="notifTest">🔔 جرّب الإشعار</button>
+  <button class="btn ghost wide" id="exportBtn">⬇️ تصدير بياناتي</button>
+  <button class="btn wide" style="background:#b3402e" id="wipeBtn">🗑️ مسح الكل</button>
+  <p class="muted">بياناتك تُحفظ محليًا على جهازك فقط 🔒</p>
+</aside>
+
+<!-- بطاقة الذكرى -->
+<div class="overlay" id="cardModal"><div class="modal">
+  <h3>🎴 بطاقة الهدية</h3>
+  <img id="cardImg" alt="بطاقة">
   <div class="row" style="margin-top:14px">
-    <button class="btn wide" id="m-save">حفظ اللمسة 💚</button>
-    <button class="btn ghost wide" id="m-close">إلغاء</button>
+    <button class="btn wide" id="cardShare">📤 مشاركة واتساب</button>
+    <button class="btn gold wide" id="cardDl">⬇️ حفظ</button>
+    <button class="btn ghost wide" id="cardClose" style="margin-bottom:0">إغلاق</button>
   </div>
 </div></div>
 
-<!-- نافذة إضافة شخص -->
-<div class="overlay" id="personModal"><div class="modal">
-  <h3>👤 إضافة شخص</h3>
-  <label>الاسم</label><input id="p-name" placeholder="مثال: أمي، خالد...">
-  <label>العلاقة</label>
-  <select id="p-rel">
-    <option>عائلة</option><option>صديق</option><option>زوج / زوجة</option>
-    <option>زميل</option><option>جار</option><option>أخرى</option>
-  </select>
+<!-- تعديل مناسبة -->
+<div class="overlay" id="editOccModal"><div class="modal">
+  <h3>✏️ تعديل المناسبة</h3>
+  <label>المناسبة</label><select id="e-cat"></select>
+  <label>التاريخ</label><input id="e-date" type="date">
+  <label>الوصف</label><input id="e-desc">
   <div class="row" style="margin-top:14px">
-    <button class="btn wide" id="p-save">حفظ</button>
-    <button class="btn ghost wide" id="p-close">إلغاء</button>
+    <button class="btn wide" id="e-save">حفظ التعديلات</button>
+    <button class="btn ghost wide" id="e-close" style="margin-bottom:0">إلغاء</button>
   </div>
 </div></div>
 
-<!-- الإعدادات -->
-<div class="overlay" id="settingsModal"><div class="modal">
-  <h3>⚙️ الإعدادات</h3>
-  <label style="display:flex;align-items:center;gap:8px">
-    <input type="checkbox" id="optValue" style="width:auto"> إظهار القيم المادية في الذكريات
-  </label>
-  <div class="row" style="margin-top:14px">
-    <button class="btn ghost" id="exportBtn">⬇️ تصدير بياناتي</button>
-    <button class="btn" style="background:#b3402e" id="wipeBtn">🗑️ مسح الكل</button>
-    <button class="btn ghost" id="s-close">إغلاق</button>
+<!-- مشاركة المناسبة A4 -->
+<div class="overlay" id="shareOccModal"><div class="modal">
+  <h3>📤 مشاركة المناسبة (مقاس A4)</h3>
+  <img id="shImg" alt="بطاقة المناسبة">
+  <label>كلمة شكر من صاحب المناسبة</label>
+  <textarea id="sh-thanks" rows="2"></textarea>
+  <div class="row" style="margin-top:12px">
+    <button class="btn wide" id="sh-share">📤 واتساب</button>
+    <button class="btn gold wide" id="sh-dl">⬇️ حفظ في المعرض</button>
+    <button class="btn ghost wide" id="sh-close" style="margin-bottom:0">إغلاق</button>
   </div>
-  <p class="muted" style="margin-top:10px">بياناتك تُحفظ محليًا على جهازك فقط 🔒</p>
 </div></div>
 
 <div id="toast"></div>
 
 <script>
-const LS='wudd_v1';
-let state=load(); save();
-function load(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&s.people)return s}catch(e){}
-  return{people:[],memories:[],settings:{showValue:false}}}
-function save(){localStorage.setItem(LS,JSON.stringify(state))}
+const LS='wudd_v7';
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TYPES={gift:{l:'هدية',i:'🎁'},word:{l:'كلمة',i:'✍️'},moment:{l:'موقف',i:'💫'}};
-const DIRS={received:{l:'أُهديت لي',c:'b-rec'},given:{l:'أهديتُها',c:'b-giv'}};
-let filter={type:'all',dir:'all',person:null,q:''};
-let curType='gift',curDir='received';
 const $=s=>document.querySelector(s);
+const TYPES={gift:{l:'هدية',i:'🎁'},msg:{l:'رسالة',i:'💌'},moment:{l:'موقف',i:'💫'}};
+const CATS_BASE=['مولود جديد','تخرج','زواج','عيد الفطر','عيد الأضحى'];
+const CAT_ICO={'مولود جديد':'🍼','تخرج':'🎓','زواج':'💍','عيد الفطر':'🌙','عيد الأضحى':'🐑'};
+const catEmoji=c=>CAT_ICO[c]||'📌';
+const THANKS_DEF='شكر الله لكم وبارك فيكم، وأسعدكم كما أسعدتموني 🌿';
+const todayISO=()=>new Date().toISOString().slice(0,10);
+
+function migrate(s){s.occasions=s.occasions||[];s.people=s.people||[];s.memories=s.memories||[];s.notified=s.notified||[];s.cats=s.cats||[];
+  s.settings=s.settings||{};s.settings.showValue=!!s.settings.showValue;s.settings.notif=!!s.settings.notif;
+  s.settings.cal=s.settings.cal||'g';s.settings.gender=s.settings.gender||'m';
+  s.memories.forEach(m=>{if(m.type==='word')m.type='msg';
+    if(!m.occCat){const o=s.occasions.find(v=>v.id===m.occasion);m.occCat=o?o.cat:''}});
+  s.occasions.forEach(o=>{if(!o.cat){const t=o.title||'أخرى';o.cat=t;
+    if(!CATS_BASE.includes(t)&&!s.cats.includes(t))s.cats.push(t);
+    o.date=o.date||todayISO()}o.status=o.status||'ended';o.desc=o.desc||'';delete o.person});
+  return s}
+function load(){try{const s=JSON.parse(localStorage.getItem('wudd_v7'));if(s&&s.people)return migrate(s)}catch(e){}
+  for(const k of['wudd_v6','wudd_v5','wudd_v4','wudd_v3']){try{const s=JSON.parse(localStorage.getItem(k));if(s&&s.people)return migrate(s)}catch(e){}}
+  return{people:[],memories:[],occasions:[],cats:[],notified:[],settings:{showValue:false,notif:false,cal:'g',gender:'m'}}}
+function save(){localStorage.setItem(LS,JSON.stringify(state))}
+let state=load(); save();
+let filter={type:'all',dir:'all',person:null,occ:null,q:''},pfilter={rel:'all',q:''};
+let curType='gift',curDir='received',curCard=null,curOcc=null,curShareOcc=null,editingOcc=null;
+let editingMem=null,addReturn='home',memdReturn='mem',presetOccCat='',presetPerson='',curMemD=null;
+let curScreen='home';
 const person=id=>state.people.find(p=>p.id===id);
-function dOf(m){return new Date(m.date+'T00:00:00')}
-function fmt(d){return new Intl.DateTimeFormat('ar',{day:'numeric',month:'long',year:'numeric'}).format(d)}
+const occ=id=>state.occasions.find(v=>v.id===id);
+const allCats=()=>CATS_BASE.concat(state.cats);
+const memCat=m=>m.occCat||(occ(m.occasion)?occ(m.occasion).cat:'');
+const occMs=id=>state.memories.filter(m=>m.occasion===id);
+const occPeople=id=>new Set(occMs(id).map(m=>m.person)).size;
+const T=(m,f)=>state.settings.gender==='f'?f:m;
+const dirGiven=()=>T('أهديتَها','أهديتِها');
+const dirLabel=d=>d==='received'?'أُهديت لي':dirGiven();
+const dirBadge=d=>d==='received'?'b-rec':'b-giv';
+const dOf=x=>new Date(x.date+'T00:00:00');
+const fmtG=d=>new Intl.DateTimeFormat('ar',{day:'numeric',month:'long',year:'numeric'}).format(d);
 function hijri(d){try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){return''}}
+const fmt=d=>state.settings.cal==='h'?(hijri(d)||fmtG(d)):fmtG(d);
 function anniv(m){const d=dOf(m);if(isNaN(d))return null;const t=new Date();t.setHours(0,0,0,0);
   let n=new Date(t.getFullYear(),d.getMonth(),d.getDate());if(n<t)n.setFullYear(n.getFullYear()+1);
   const years=n.getFullYear()-d.getFullYear();if(years<1)return null;
   return{days:Math.round((n-t)/864e5),years}}
-function daysTxt(d){return d===0?'اليوم 🎉':d===1?'غدًا':d===2?'بعد يومين':d<=10?`بعد ${d} أيام`:`بعد ${d} يومًا`}
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200)}
+function yearsAr(n){return n===1?'سنة واحدة':n===2?'سنتان':n<=10?n+' سنوات':n+' سنة'}
+function daysTxt(d){return d===0?'اليوم 🎉':d===1?'غدًا':d===2?'بعد يومين':d<=10?'بعد '+d+' أيام':'بعد '+d+' يومًا'}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2400)}
+const cntType=(ms,t)=>ms.filter(m=>m.type===t).length;
 
-function memCard(m){const p=person(m.person),t=TYPES[m.type],d=dOf(m);
-  return `<div class="card"><div class="mem-head">
+function notifyCheck(){if(!('Notification' in window)||Notification.permission!=='granted'||!state.settings.notif)return;
+  state.memories.forEach(m=>{const a=anniv(m);if(a&&a.days<=30){const key=m.id+':'+a.years;
+    if(!state.notified.includes(key)){state.notified.push(key);const p=person(m.person);
+      new Notification('وُدّ 🌿',{body:`${daysTxt(a.days)}: الذكرى ${yearsAr(a.years)} ل${TYPES[m.type].l} «${m.title}» ${p?'مع '+p.name:''} 💚`})}}});
+  save()}
+
+/* ===== البطاقات ===== */
+function wrap(x,text,cx,y,maxW,lh,maxLines){const words=String(text).split(/\s+/);let line='',lines=[];
+  for(const w of words){const t=line?line+' '+w:w;
+    if(x.measureText(t).width>maxW&&line){lines.push(line);line=w}else line=t}
+  lines.push(line);if(lines.length>maxLines){lines=lines.slice(0,maxLines);lines[maxLines-1]+='…'}
+  lines.forEach((l,i)=>x.fillText(l,cx,y+i*lh));return y+lines.length*lh}
+async function loadFonts(){try{await Promise.all(['900 96px Cairo','900 76px Cairo','800 64px Cairo','800 46px Cairo','700 44px Cairo','600 40px Cairo','600 36px Cairo'].map(f=>document.fonts.load(f)))}catch(e){}}
+async function drawCard(m){await loadFonts();const c=document.createElement('canvas');c.width=1080;c.height=1080;const x=c.getContext('2d');
+  let g=x.createLinearGradient(0,0,0,1080);g.addColorStop(0,'#FBF6EF');g.addColorStop(1,'#F0E3C8');x.fillStyle=g;x.fillRect(0,0,1080,1080);
+  x.strokeStyle='#C9A227';x.lineWidth=6;x.strokeRect(42,42,996,996);
+  x.strokeStyle='rgba(95,122,90,.55)';x.lineWidth=2;x.strokeRect(62,62,956,956);
+  x.direction='rtl';x.textAlign='center';
+  x.fillStyle='#33291D';x.font='900 84px Cairo';x.fillText('وُدّ',540,170);
+  x.fillStyle='#6B5B46';x.font='600 32px Cairo';x.fillText('دفتر ذكريات المحبة والإخاء 🌿',540,225);
+  const p=person(m.person),d=dOf(m),a=anniv(m),cat=memCat(m);
+  x.font='110px serif';x.fillText(TYPES[m.type].i,540,370);
+  x.fillStyle='#5F7A5A';x.font='800 42px Cairo';x.fillText(TYPES[m.type].l+' • '+dirLabel(m.dir),540,450);
+  x.fillStyle='#33291D';x.font='900 60px Cairo';
+  let y=wrap(x,m.title,540,555,880,80,3);
+  x.fillStyle='#5F7A5A';x.font='800 44px Cairo';x.fillText(p?('مع: '+p.name):'',540,y+30);
+  x.fillStyle='#6B5B46';x.font='600 36px Cairo';
+  if(cat)x.fillText('📅 '+cat,540,y+92);
+  x.fillText(fmtG(d)+(hijri(d)?'  •  🌙 '+hijri(d):''),540,y+148);
+  const since=Math.floor((new Date()-d)/(365.25*864e5));
+  x.fillStyle='#C9A227';x.font='800 44px Cairo';
+  if(a&&a.days<=60)x.fillText('💚 الذكرى '+yearsAr(a.years)+' '+daysTxt(a.days),540,y+228);
+  else if(since>=1)x.fillText('💚 مرّت '+yearsAr(since)+' على هذه الهدية',540,y+228);
+  x.fillStyle='#8a7a63';x.font='600 30px Cairo';x.fillText('صُنعت بحب من دفتر وُدّ',540,1005);
+  return c.toDataURL('image/png')}
+async function drawOccCard(o,thanks){await loadFonts();
+  const c=document.createElement('canvas');c.width=1240;c.height=1754;const x=c.getContext('2d');
+  let g=x.createLinearGradient(0,0,0,1754);g.addColorStop(0,'#FBF6EF');g.addColorStop(1,'#F0E3C8');x.fillStyle=g;x.fillRect(0,0,1240,1754);
+  x.strokeStyle='#C9A227';x.lineWidth=8;x.strokeRect(46,46,1148,1662);
+  x.strokeStyle='rgba(95,122,90,.55)';x.lineWidth=3;x.strokeRect(72,72,1096,1610);
+  x.direction='rtl';x.textAlign='center';
+  x.fillStyle='#33291D';x.font='900 96px Cairo';x.fillText('وُدّ',620,215);
+  x.fillStyle='#6B5B46';x.font='600 36px Cairo';x.fillText('دفتر ذكريات المحبة والإخاء 🌿',620,280);
+  const d=dOf(o),ms=occMs(o.id),r=ms.filter(m=>m.dir==='received').length,gg=ms.length-r;
+  x.font='130px serif';x.fillText(catEmoji(o.cat),620,480);
+  x.fillStyle='#33291D';x.font='900 76px Cairo';x.fillText(o.cat,620,590);
+  x.fillStyle='#6B5B46';x.font='600 40px Cairo';
+  x.fillText('📅 '+fmtG(d)+(hijri(d)?'  •  🌙 '+hijri(d):''),620,670);
+  x.fillText(o.status==='ended'?'✅ انتهت المناسبة':'🎈 المناسبة جارية',620,730);
+  x.fillStyle='#33291D';x.font='800 46px Cairo';
+  x.fillText('👥 '+occPeople(o.id)+' شخص • 🎁 '+ms.length+' هدية',620,820);
+  x.font='700 44px Cairo';
+  x.fillText(`🎁 ${cntType(ms,'gift')} • 💌 ${cntType(ms,'msg')} • 💫 ${cntType(ms,'moment')}`,620,885);
+  x.fillText(`🤲 أُهديت ${r} • 💝 ${dirGiven()} ${gg}`,620,945);
+  let y=945;
+  if(o.desc){x.fillStyle='#6B5B46';x.font='600 38px Cairo';y=wrap(x,'📝 '+o.desc,620,1030,1000,54,3)+20}
+  if(thanks){x.fillStyle='#C9A227';x.font='800 44px Cairo';y=wrap(x,'🙏 '+thanks,620,y+70,1000,60,4)}
+  x.fillStyle='#8a7a63';x.font='600 32px Cairo';x.fillText('صُنعت بحب من دفتر وُدّ — مقاس A4',620,1690);
+  return c.toDataURL('image/png')}
+async function openCard(id){const m=state.memories.find(v=>v.id===id);if(!m)return;
+  curCard=await drawCard(m);$('#cardImg').src=curCard;$('#cardModal').classList.add('open')}
+async function shareImg(url){try{const blob=await (await fetch(url)).blob();
+    const f=new File([blob],'wudd.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'وُدّ 🌿'});return true}}catch(e){}return false}
+function dlImg(url,name){const a=document.createElement('a');a.href=url;a.download=name;a.click();toast('تم الحفظ ⬇️')}
+
+/* ===== العرض ===== */
+function memCard(m){const p=person(m.person),t=TYPES[m.type],d=dOf(m),cat=memCat(m);
+  return `<div class="card person-card" data-open-mem="${m.id}"><div class="mem-head" style="width:100%">
     <div class="mem-ico">${t.i}</div>
     <div style="flex:1">
       <div class="mem-title">${esc(m.title)}</div>
-      <div class="muted">${p?esc(p.name):'—'} • ${esc(m.occasion||'بدون مناسبة')}</div>
-      <div class="muted">📅 ${fmt(d)} ${hijri(d)?'• 🌙 '+hijri(d):''}</div>
-      ${m.note?`<div class="muted" style="margin-top:4px">💬 ${esc(m.note)}</div>`:''}
-      ${state.settings.showValue&&m.value?`<div class="muted">💰 ${esc(m.value)}</div>`:''}
+      <div class="muted">${p?esc(p.name):'—'} • ${cat?esc(cat):'بدون مناسبة'}</div>
+      <div class="muted">📅 ${fmt(d)}</div>
     </div>
-    <span class="badge ${DIRS[m.dir].c}">${DIRS[m.dir].l}</span>
-    <button class="del" data-del-mem="${m.id}">🗑️</button>
+    <div style="display:flex;flex-direction:column;gap:6px;align-items:end">
+      <span class="badge ${dirBadge(m.dir)}">${dirLabel(m.dir)}</span>
+      <button class="chip mini" data-open-mem="${m.id}">👁 عرض</button>
+    </div>
   </div></div>`}
 
 function renderHome(){const t=new Date();
-  const up=state.memories.map(m=>({m,a:anniv(m)})).filter(x=>x.a&&x.a.days<=60).sort((a,b)=>a.a.days-b.a.days).slice(0,4);
+  const active=state.occasions.filter(o=>o.status==='active').sort((a,b)=>a.date.localeCompare(b.date));
   const latest=[...state.memories].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3);
   $('#screen-home').innerHTML=`
     <div class="card" style="background:linear-gradient(145deg,#fff,#f6efdd)">
-      <div style="font-weight:800;color:var(--ink)">أهلاً بك 🌿</div>
-      <div class="muted">اليوم: ${fmt(t)} ${hijri(t)?'• '+hijri(t):''}</div>
+      <div style="font-weight:900;font-size:19px;color:var(--ink)">أهلاً بك 🌿</div>
+      <div class="muted">اليوم: ${fmt(t)} ${state.settings.cal==='h'?'(ميلادي: '+fmtG(t)+')':(hijri(t)?'• '+hijri(t):'')}</div>
     </div>
-    <div class="sec">🔔 تذكيرات قادمة</div>
-    ${up.length?up.map(x=>`<div class="card"><div class="mem-head">
-      <div class="mem-ico">${TYPES[x.m.type].i}</div>
-      <div style="flex:1"><div class="mem-title">${esc(x.m.title)}</div>
-      <div class="muted">${person(x.m.person)?esc(person(x.m.person).name):''} • الذكرى ${x.a.years===1?'الأولى':'رقم '+x.a.years}</div></div>
-      <span class="badge b-giv">${daysTxt(x.a.days)}</span></div></div>`).join('')
-      :`<div class="empty"><span class="big">🕊️</span>لا تذكيرات قريبة حاليًا</div>`}
-    <div class="sec">🕰️ آخر اللمسات</div>
+    <div class="sec">🎈 المناسبات النشطة</div>
+    ${active.length?active.map(o=>`<div class="card person-card" data-open-occ="${o.id}">
+      <div class="avatar" style="background:var(--gold)">${catEmoji(o.cat)}</div>
+      <div style="flex:1"><div class="mem-title">${esc(o.cat)}</div>
+      <div class="muted">📅 ${fmt(dOf(o))} • 👥 ${occPeople(o.id)} شخص • 🎁 ${occMs(o.id).length} هدية</div></div>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:end">
+        <span class="badge b-giv">جارية</span>
+        <button class="chip mini" data-open-occ="${o.id}">👁 عرض</button>
+      </div></div>`).join('')
+      :`<div class="empty"><span class="big">🎈</span>لا مناسبات جارية حاليًا<br>${T('أضف','أضيفي')} مناسبة من تبويب 📅</div>`}
+    <div class="sec">🕰️ آخر الهدايا</div>
     ${latest.length?latest.map(memCard).join('')
-      :`<div class="empty"><span class="big">🎁</span>دفترك ما زال فارغًا...<br>ابدأ بتسجيل أول لمسة جميلة في حياتك
-        <br><br><button class="btn gold" id="seedBtn">✨ جرّب ببيانات تجريبية</button></div>`}`}
+      :`<div class="empty"><span class="big">🎁</span>دفترك ما زال فارغًا...<br>${T('ابدأ','ابدئي')} بتسجيل أول هدية جميلة
+        <br><br><button class="btn gold" id="seedBtn">✨ ${T('جرّب','جرّبي')} ببيانات تجريبية</button></div>`}`}
 
 function renderMem(){const pl=filter.person?person(filter.person):null;
   let list=state.memories.filter(m=>
-    (filter.type==='all'||m.type===filter.type)&&
-    (filter.dir==='all'||m.dir===filter.dir)&&
-    (!filter.person||m.person===filter.person)&&
-    (!filter.q||(m.title+(m.occasion||'')+(person(m.person)?.name||'')).includes(filter.q)))
+    (filter.type==='all'||m.type===filter.type)&&(filter.dir==='all'||m.dir===filter.dir)&&
+    (!filter.person||m.person===filter.person)&&(!filter.occ||m.occasion===filter.occ)&&
+    (!filter.q||(m.title+(memCat(m)||'')+(person(m.person)?.name||'')+(m.content||'')).includes(filter.q)))
     .sort((a,b)=>b.date.localeCompare(a.date));
   $('#screen-mem').innerHTML=`
     <input id="search" placeholder="🔍 ابحث في ذكرياتك..." value="${esc(filter.q)}">
-    ${pl?`<div class="row" style="margin-top:8px"><span class="chip active">👤 ${esc(pl.name)} ✕</span></div>`:''}
+    <div class="row" style="margin-top:8px">
+      ${pl?`<button class="chip active" data-clear-person="1">👤 ${esc(pl.name)} ✕</button>`:''}
+      ${filter.occ?`<button class="chip active" data-clear-occ="1">📅 ${esc(occ(filter.occ)?.cat||'')} ✕</button>`:''}
+    </div>
     <div class="row" style="margin-top:10px">
       <button class="chip ${filter.type==='all'?'active':''}" data-type="all">الكل</button>
       <button class="chip ${filter.type==='gift'?'active':''}" data-type="gift">🎁 هدايا</button>
-      <button class="chip ${filter.type==='word'?'active':''}" data-type="word">✍️ كلمات</button>
+      <button class="chip ${filter.type==='msg'?'active':''}" data-type="msg">💌 رسائل</button>
       <button class="chip ${filter.type==='moment'?'active':''}" data-type="moment">💫 مواقف</button>
     </div>
     <div class="row">
       <button class="chip ${filter.dir==='all'?'active':''}" data-dir="all">الكل</button>
       <button class="chip ${filter.dir==='received'?'active':''}" data-dir="received">🤲 أُهديت لي</button>
-      <button class="chip ${filter.dir==='given'?'active':''}" data-dir="given">💝 أهديتُها</button>
+      <button class="chip ${filter.dir==='given'?'active':''}" data-dir="given">💝 ${dirGiven()}</button>
     </div>
-    <div class="sec">${list.length} لمسة</div>
-    ${list.length?list.map(memCard).join(''):`<div class="empty"><span class="big"></span>لا نتائج مطابقة</div>`}`}
+    <div class="sec">${list.length} هدية</div>
+    ${list.length?list.map(memCard).join(''):`<div class="empty"><span class="big">🔍</span>لا نتائج مطابقة</div>`}`}
 
-function renderPeople(){$('#screen-people').innerHTML=`
-    <div class="sec">👥 الأشخاص <button class="btn" id="addPersonBtn" style="padding:8px 16px;font-size:13px">＋ شخص</button></div>
-    ${state.people.length?state.people.map(p=>{const ms=state.memories.filter(m=>m.person===p.id);
-      const r=ms.filter(m=>m.dir==='received').length,g=ms.length-r;
-      return `<div class="card person-card" data-open-person="${p.id}">
-        <div class="avatar">${esc(p.name[0])}</div>
-        <div style="flex:1"><div class="mem-title">${esc(p.name)}</div>
-        <div class="muted">${esc(p.relation)} • ${ms.length} لمسة (🤲 ${r} / 💝 ${g})</div></div>
-        <button class="del" data-del-person="${p.id}">🗑️</button></div>`}).join('')
-      :`<div class="empty"><span class="big">👥</span>أضف الأشخاص الذين تحبهم<br>لتبدأ بتوثيق اللمسات معهم</div>`}`}
+function renderCards(){const list=[...state.memories].sort((a,b)=>b.date.localeCompare(a.date));
+  $('#screen-cards').innerHTML=`
+    <div class="card" style="background:linear-gradient(145deg,#fff,#f6efdd)">
+      <div style="font-weight:900;font-size:18px;color:var(--ink)">🎴 بطاقات الهدايا</div>
+      <div class="muted">${T('اضغط','اضغطي')} على 👁 عرض لعرض التفاصيل والمشاركة</div>
+    </div>
+    ${list.length?list.map(memCard).join(''):`<div class="empty"><span class="big">🎴</span>${T('أضف','أضيفي')} هدايا أولًا</div>`}`}
+
+function occCard(o){const ms=occMs(o.id);
+  return `<div class="card person-card" data-open-occ="${o.id}">
+    <div class="avatar" style="background:var(--gold)">${catEmoji(o.cat)}</div>
+    <div style="flex:1"><div class="mem-title">${esc(o.cat)}</div>
+    <div class="muted">📅 ${fmt(dOf(o))} • ${o.status==='ended'?'✅ منتهية':'🎈 جارية'} • 👥 ${occPeople(o.id)} • 🎁 ${ms.length}</div></div>
+    <div style="display:flex;flex-direction:column;gap:6px;align-items:end">
+      <div style="display:flex;gap:2px">
+        <button class="del" data-share-occ="${o.id}">📤</button>
+        <button class="del" data-edit-occ="${o.id}">✏️</button>
+        <button class="del" data-end-occ="${o.id}">${o.status==='ended'?'↩️':'✅'}</button>
+        <button class="del" data-del-occ="${o.id}">🗑️</button>
+      </div>
+      <button class="chip mini" data-open-occ="${o.id}">👁 عرض</button>
+    </div></div>`}
+function renderOcc(){fillOccSelects();
+  $('#occ-list').innerHTML=state.occasions.length?
+    [...state.occasions].sort((a,b)=>b.date.localeCompare(a.date)).map(occCard).join('')
+    :`<div class="empty"><span class="big">📅</span>لا مناسبات بعد<br>${T('أضف','أضيفي')} أول مناسبة من الأعلى</div>`}
+
+function renderOccD(){const o=occ(curOcc);if(!o){show('occ');return}
+  const ms=occMs(o.id).sort((a,b)=>b.date.localeCompare(a.date));
+  const r=ms.filter(m=>m.dir==='received').length,g=ms.length-r;
+  $('#screen-occd').innerHTML=`
+    <button class="btn ghost" id="od-back">→ رجوع</button>
+    <div class="card" style="background:linear-gradient(145deg,#fff,#f6efdd)">
+      <div style="font-weight:900;font-size:22px;color:var(--ink)">${catEmoji(o.cat)} ${esc(o.cat)}</div>
+      <div class="muted">📅 ${fmt(dOf(o))} ${state.settings.cal==='g'&&hijri(dOf(o))?'• 🌙 '+hijri(dOf(o)):''}</div>
+      <div class="muted">${o.status==='ended'?'✅ انتهت المناسبة — وكل هداياها محفوظة':'🎈 المناسبة جارية'}</div>
+      ${o.desc?`<div class="muted">📝 ${esc(o.desc)}</div>`:''}
+    </div>
+    <div class="stat-grid">
+      <div class="stat"><b>${occPeople(o.id)}</b><span class="muted">👥 الأشخاص</span></div>
+      <div class="stat"><b>${ms.length}</b><span class="muted">🎁 الهدايا</span></div>
+      <div class="stat"><b>${r}</b><span class="muted">🤲 أُهديت لك</span></div>
+      <div class="stat"><b>${g}</b><span class="muted">💝 ${dirGiven()}</span></div>
+    </div>
+    <div class="sec">إجراءات المناسبة</div>
+    <button class="btn wide" id="od-add">➕ إضافة هدية لهذه المناسبة</button>
+    <button class="btn gold wide" id="od-share">📤 مشاركة المناسبة (A4)</button>
+    <button class="btn ghost wide" id="od-edit">✏️ تعديل المناسبة</button>
+    <button class="btn ghost wide" id="od-end">${o.status==='ended'?'↩️ إعادة فتح المناسبة':'✅ إنهاء المناسبة'}</button>
+    <div class="sec">هدايا هذه المناسبة</div>
+    ${ms.length?ms.map(memCard).join(''):`<div class="empty"><span class="big">🎁</span>لا هدايا بعد</div>`}`}
+
+function renderMemD(){const m=state.memories.find(v=>v.id===curMemD);if(!m){show('mem');return}
+  const p=person(m.person),cat=memCat(m),d=dOf(m);
+  $('#screen-memd').innerHTML=`
+    <button class="btn ghost" id="md-back">→ رجوع</button>
+    <div class="card" style="background:linear-gradient(145deg,#fff,#f6efdd)">
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="mem-ico" style="width:60px;height:60px;font-size:30px">${TYPES[m.type].i}</div>
+        <div style="flex:1"><div class="mem-title" style="font-size:21px">${esc(m.title)}</div>
+        <span class="badge ${dirBadge(m.dir)}">${dirLabel(m.dir)}</span></div>
+      </div>
+      <div class="muted" style="margin-top:8px">👤 ${p?esc(p.name):'—'}</div>
+      <div class="muted">📅 ${fmt(d)} ${state.settings.cal==='g'&&hijri(d)?'• 🌙 '+hijri(d):''}${state.settings.cal==='h'?' (ميلادي: '+fmtG(d)+')':''}</div>
+      <div class="muted">📅 المناسبة: ${cat?esc(cat):'بدون مناسبة'}</div>
+      ${m.content?`<div class="muted" style="margin-top:6px">✉️ ${esc(m.content)}</div>`:''}
+      ${m.place?`<div class="muted">📍 ${esc(m.place)}</div>`:''}
+      ${m.note?`<div class="muted" style="margin-top:6px">💬 ${esc(m.note)}</div>`:''}
+      ${state.settings.showValue&&m.value?`<div class="muted">💰 ${esc(m.value)}</div>`:''}
+    </div>
+    <button class="btn ghost wide" id="md-edit">✏️ تعديل الهدية</button>
+    <button class="btn gold wide" id="md-share">📤 مشاركة البطاقة</button>
+    <button class="btn wide" style="background:#b3402e" id="md-del">🗑️ حذف الهدية</button>`}
+
+function renderAdd(){const ed=editingMem?state.memories.find(m=>m.id===editingMem):null;
+  curType=ed?ed.type:'gift';curDir=ed?ed.dir:'received';
+  $('#screen-add').innerHTML=`
+    <button class="btn ghost" id="a-cancel">→ رجوع</button>
+    <div class="card" style="background:linear-gradient(145deg,#fff,#f6efdd)">
+      <div style="font-weight:900;font-size:20px;color:var(--ink)">${ed?'✏️ تعديل الهدية':'✨ '+T('سجّل','سجّلي')+' هدية جديدة'}</div>
+    </div>
+    <label style="margin-top:0">نوع الهدية</label>
+    <div class="seg" id="segType">
+      <button data-t="gift" class="${curType==='gift'?'active':''}">🎁 هدية</button>
+      <button data-t="msg" class="${curType==='msg'?'active':''}">💌 رسالة</button>
+      <button data-t="moment" class="${curType==='moment'?'active':''}">💫 موقف</button>
+    </div>
+    <label>الاتجاه</label>
+    <div class="seg" id="segDir">
+      <button data-d="received" class="${curDir==='received'?'active':''}">🤲 أُهديت لي</button>
+      <button data-d="given" class="${curDir==='given'?'active':''}">💝 ${dirGiven()}</button>
+    </div>
+    <label>المناسبة (اختياري)</label>
+    <select id="a-occ"></select>
+    <label>الشخص</label>
+    <select id="a-person"></select>
+    <div class="row" style="margin-top:6px">
+      <input id="a-qp-name" placeholder="${T('شخص جديد؟ اكتب اسمه','شخص جديد؟ اكتبي اسمه')}" style="flex:1">
+      <button class="btn ghost" id="a-qp-add" style="margin-bottom:0">إضافة</button>
+    </div>
+    <label id="lblTitle"></label>
+    <input id="a-title" placeholder="ماذا كانت الهدية؟" value="${ed?esc(ed.title):''}">
+    <div id="fldValue"><label>القيمة المادية (اختياري)</label>
+      <input id="a-value" type="number" placeholder="${T('اتركه فارغًا إن لم ترد','اتركيه فارغًا إن لم تردي')}" value="${ed?esc(ed.value||''):''}"></div>
+    <div id="fldContent" style="display:none"><label>نص الرسالة</label>
+      <textarea id="a-content" rows="3" placeholder="${T('اكتب نص الرسالة كما هي','اكتبي نص الرسالة كما هي')}...">${ed?esc(ed.content||''):''}</textarea></div>
+    <div id="fldPlace" style="display:none"><label>المكان (اختياري)</label>
+      <input id="a-place" placeholder="أين حدث الموقف؟" value="${ed?esc(ed.place||''):''}"></div>
+    <label>التاريخ</label>
+    <input id="a-date" type="date" value="${ed?ed.date:todayISO()}">
+    <label>ملاحظة من القلب (اختياري)</label>
+    <textarea id="a-note" rows="2" placeholder="تفاصيل تجعلك تبتسم لاحقًا...">${ed?esc(ed.note||''):''}</textarea>
+    <button class="btn wide" id="a-save" style="margin-top:12px">💚 حفظ الهدية</button>`;
+  fillAddSelects();
+  $('#a-occ').value=ed?(ed.occCat||(occ(ed.occasion)?occ(ed.occasion).cat:'')):(presetOccCat||'');
+  $('#a-person').value=ed?ed.person:(presetPerson||(state.people[0]||{id:''}).id);
+  updateTypeUI()}
+function fillAddSelects(){$('#a-person').innerHTML=state.people.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+  $('#a-occ').innerHTML=`<option value="">بدون مناسبة</option>`+allCats().map(c=>`<option value="${esc(c)}">${catEmoji(c)} ${esc(c)}</option>`).join('')}
+function updateTypeUI(){const l=$('#lblTitle');if(!l)return;
+  l.textContent=curType==='gift'?'وصف الهدية':curType==='msg'?'ملخص الرسالة':'وصف الموقف';
+  $('#fldValue').style.display=curType==='gift'?'':'none';
+  $('#fldContent').style.display=curType==='msg'?'':'none';
+  $('#fldPlace').style.display=curType==='moment'?'':'none'}
+
+function renderPeople(){const rels=['all',...new Set(state.people.map(p=>p.relation))];
+  $('#p-filters').innerHTML=rels.map(r=>`<button class="chip ${pfilter.rel===r?'active':''}" data-prel="${esc(r)}">${r==='all'?'الكل':esc(r)}</button>`).join('');
+  const list=state.people.filter(p=>(pfilter.rel==='all'||p.relation===pfilter.rel)&&(!pfilter.q||p.name.includes(pfilter.q)));
+  $('#p-list').innerHTML=list.length?list.map(p=>{const ms=state.memories.filter(m=>m.person===p.id);
+    const r=ms.filter(m=>m.dir==='received').length,g=ms.length-r;
+    return `<div class="card person-card" data-open-person="${p.id}">
+      <div class="avatar">${esc(p.name[0])}</div>
+      <div style="flex:1"><div class="mem-title">${esc(p.name)}</div>
+      <div class="muted">${esc(p.relation)} • ${ms.length} هدية (🤲 ${r} / 💝 ${g})</div></div>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:end">
+        <button class="chip mini" data-open-person="${p.id}">👁 عرض</button>
+        <button class="del" data-del-person="${p.id}">🗑️</button>
+      </div></div>`}).join('')
+    :`<div class="empty"><span class="big">👥</span>لا نتائج</div>`}
 
 function renderStats(){const ms=state.memories,r=ms.filter(m=>m.dir==='received').length,g=ms.length-r;
-  const cnt=t=>ms.filter(m=>m.type===t).length;
   const topP=id=>ms.filter(m=>m.person===id).length;
   const top=[...state.people].sort((a,b)=>topP(b.id)-topP(a.id)).slice(0,3);
   const topR=[...state.people].sort((a,b)=>ms.filter(m=>m.person===b.id&&m.dir==='received').length-ms.filter(m=>m.person===a.id&&m.dir==='received').length)[0];
@@ -280,89 +513,167 @@ function renderStats(){const ms=state.memories,r=ms.filter(m=>m.dir==='received'
   $('#screen-stats').innerHTML=`
     <div class="sec">📊 إحصائياتك</div>
     <div class="stat-grid">
-      <div class="stat"><b>${ms.length}</b><span class="muted">إجمالي اللمسات</span></div>
+      <div class="stat"><b>${ms.length}</b><span class="muted">إجمالي الهدايا</span></div>
       <div class="stat"><b>${state.people.length}</b><span class="muted">الأشخاص</span></div>
       <div class="stat"><b>${r}</b><span class="muted">🤲 أُهديت لك</span></div>
-      <div class="stat"><b>${g}</b><span class="muted">💝 أهديتَها</span></div>
+      <div class="stat"><b>${g}</b><span class="muted">💝 ${dirGiven()}</span></div>
     </div>
-    <div class="sec">أنواع اللمسات</div><div class="card">
+    <div class="sec">أنواع الهدايا</div><div class="card">
       ${Object.entries(TYPES).map(([k,t])=>`<div style="margin-bottom:10px">
-        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--ink)">
-        <span>${t.i} ${t.l}</span><span>${cnt(k)}</span></div>
-        <div class="bar"><i style="width:${ms.length?cnt(k)/ms.length*100:0}%"></i></div></div>`).join('')}
+        <div style="display:flex;justify-content:space-between;font-size:15px;font-weight:800;color:var(--ink)">
+        <span>${t.i} ${t.l}</span><span>${cntType(ms,k)}</span></div>
+        <div class="bar"><i style="width:${ms.length?cntType(ms,k)/ms.length*100:0}%"></i></div></div>`).join('')}
     </div>
     ${top.length?`<div class="sec">🏆 الأكثر حضورًا</div><div class="card">
-      ${top.map(p=>`<div style="margin-bottom:8px">👤 <b>${esc(p.name)}</b> — ${topP(p.id)} لمسة</div>`).join('')}
-      ${topR&&ms.some(m=>m.dir==='received')?`<div class="muted" style="margin-top:8px">💚 أكثر من أهداك: <b>${esc(topR.name)}</b></div>`:''}
-      ${topG&&ms.some(m=>m.dir==='given')?`<div class="muted">💝 أكثر من أهديته: <b>${esc(topG.name)}</b></div>`:''}
+      ${top.map(p=>`<div style="margin-bottom:8px;font-size:16px">👤 <b>${esc(p.name)}</b> — ${topP(p.id)} هدية</div>`).join('')}
+      ${topR&&ms.some(m=>m.dir==='received')?`<div class="muted" style="margin-top:8px">💚 الأكثر إهداءً لك: <b>${esc(topR.name)}</b></div>`:''}
+      ${topG&&ms.some(m=>m.dir==='given')?`<div class="muted">💝 الأكثر تلقيًا لهداياك: <b>${esc(topG.name)}</b></div>`:''}
     </div>`:''}`}
 
-function renderAll(){renderHome();renderMem();renderPeople();renderStats()}
-function show(s){document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===s));
-  ['home','mem','people','stats'].forEach(k=>$('#screen-'+k).style.display=k===s?'':'none')}
-function fillSelect(){$('#m-person').innerHTML=state.people.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}
-function openMem(){if(!state.people.length){toast('أضف شخصًا أولاً 👤');openPerson();return}
-  fillSelect();$('#m-date').value=new Date().toISOString().slice(0,10);
-  $('#m-title').value=$('#m-occ').value=$('#m-value').value=$('#m-note').value=$('#qp-name').value='';
-  $('#memModal').classList.add('open')}
-function openPerson(){$('#p-name').value='';$('#personModal').classList.add('open')}
+function renderAll(){renderHome();renderMem();renderCards();renderOcc();renderPeople();renderStats();
+  if(curScreen==='occd')renderOccD();if(curScreen==='memd')renderMemD()}
+function show(s){curScreen=s;
+  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===s));
+  ['home','mem','cards','occ','occd','add','memd','people','stats'].forEach(k=>$('#screen-'+k).style.display=k===s?'':'none');
+  if(s==='occd')renderOccD();if(s==='memd')renderMemD();window.scrollTo(0,0)}
+function fillOccSelects(){const cats=allCats().map(c=>`<option value="${esc(c)}">${catEmoji(c)} ${esc(c)}</option>`).join('');
+  $('#o-cat').innerHTML=cats;$('#e-cat').innerHTML=cats}
+function syncDrawer(){$('#calBtn').textContent='📅 التقويم: '+(state.settings.cal==='h'?'هجري':'ميلادي');
+  $('#genderBtn').textContent='👤 الصيغة: '+(state.settings.gender==='f'?'أنثى':'ذكر');
+  $('#optValueBtn').textContent='💰 القيم المادية: '+(state.settings.showValue?'ظاهرة':'مخفية');
+  $('#optNotifBtn').textContent='🔔 إشعارات الذكريات: '+(state.settings.notif?'مفعلة':'متوقفة')}
+function openDrawer(){$('#drawer').classList.add('open');$('#drawerOverlay').classList.add('open');syncDrawer()}
+function closeDrawer(){$('#drawer').classList.remove('open');$('#drawerOverlay').classList.remove('open')}
+function openAdd(ret,opts={}){addReturn=ret;presetOccCat=opts.occCat||'';presetPerson=opts.person||'';editingMem=opts.edit||null;
+  renderAdd();show('add')}
+function openMemD(id){curMemD=id;memdReturn=curScreen;show('memd')}
+function openOccPage(id){curOcc=id;show('occd')}
+function openEditOcc(id){editingOcc=id;const o=occ(id);if(!o)return;fillOccSelects();
+  $('#e-cat').value=o.cat;$('#e-date').value=o.date;$('#e-desc').value=o.desc||'';
+  $('#editOccModal').classList.add('open')}
+async function openShareOcc(id){curShareOcc=id;const o=occ(id);if(!o)return;
+  $('#sh-thanks').value=THANKS_DEF;$('#shImg').src=await drawOccCard(o,THANKS_DEF);
+  $('#shareOccModal').classList.add('open')}
+function toggleEnd(id){const o=occ(id);if(!o)return;o.status=o.status==='ended'?'active':'ended';save();renderAll();
+  toast(o.status==='ended'?'✅ انتهت المناسبة والهدايا محفوظة':'↩️ أُعيد فتح المناسبة')}
 
+/* ===== ربط ثابت ===== */
 document.querySelectorAll('.bottom-nav button').forEach(b=>b.onclick=()=>show(b.dataset.screen));
-$('#fab').onclick=openMem;
-$('#segType').querySelectorAll('button').forEach(b=>b.onclick=()=>{curType=b.dataset.t;
-  $('#segType').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b))});
-$('#segDir').querySelectorAll('button').forEach(b=>b.onclick=()=>{curDir=b.dataset.d;
-  $('#segDir').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b))});
-$('#m-close').onclick=()=>$('#memModal').classList.remove('open');
-$('#p-close').onclick=()=>$('#personModal').classList.remove('open');
-$('#s-close').onclick=()=>$('#settingsModal').classList.remove('open');
-$('#settingsBtn').onclick=()=>{$('#optValue').checked=state.settings.showValue;$('#settingsModal').classList.add('open')};
-$('#optValue').onchange=e=>{state.settings.showValue=e.target.checked;save();renderAll()};
-$('#qp-add').onclick=()=>{const n=$('#qp-name').value.trim();if(!n)return;
-  const p={id:uid(),name:n,relation:'أخرى'};state.people.push(p);save();fillSelect();
-  $('#m-person').value=p.id;$('#qp-name').value='';toast('أُضيف '+n+' 💚')};
-$('#m-save').onclick=()=>{const t=$('#m-title').value.trim(),pid=$('#m-person').value,d=$('#m-date').value;
-  if(!t||!pid||!d)return toast('أكمل الحقول الأساسية ✍️');
-  state.memories.push({id:uid(),person:pid,type:curType,dir:curDir,title:t,
-    occasion:$('#m-occ').value.trim(),date:d,value:$('#m-value').value,note:$('#m-note').value.trim()});
-  save();renderAll();$('#memModal').classList.remove('open');toast('حُفظت اللمسة 💚')};
-$('#p-save').onclick=()=>{const n=$('#p-name').value.trim();if(!n)return;
-  state.people.push({id:uid(),name:n,relation:$('#p-rel').value});save();renderAll();
-  $('#personModal').classList.remove('open');toast('أُضيف '+n+' 💚')};
-$('#wipeBtn').onclick=()=>{if(confirm('سيتم حذف جميع بياناتك نهائيًا. متأكد؟')){state={people:[],memories:[],settings:state.settings};save();renderAll();$('#settingsModal').classList.remove('open')}};
+$('#fab').onclick=()=>{if(!state.people.length){toast(T('أضف شخصًا أولاً','أضيفي شخصًا أولاً')+' 👥');show('people');return}openAdd(curScreen)};
+$('#menuBtn').onclick=openDrawer;$('#drawerClose').onclick=closeDrawer;$('#drawerOverlay').onclick=closeDrawer;
+$('#peoplePageBtn').onclick=()=>{closeDrawer();show('people')};
+$('#calBtn').onclick=()=>{state.settings.cal=state.settings.cal==='h'?'g':'h';save();syncDrawer();renderAll();toast('📅 التقويم: '+(state.settings.cal==='h'?'هجري':'ميلادي'))};
+$('#genderBtn').onclick=()=>{state.settings.gender=state.settings.gender==='f'?'m':'f';save();syncDrawer();renderAll();
+  if(curScreen==='add')renderAdd();toast('👤 الصيغة: '+(state.settings.gender==='f'?'أنثى':'ذكر'))};
+$('#optValueBtn').onclick=()=>{state.settings.showValue=!state.settings.showValue;save();syncDrawer();renderAll()};
+$('#optNotifBtn').onclick=()=>{if(state.settings.notif){state.settings.notif=false;save();syncDrawer();return}
+  if(!('Notification' in window)){toast('متصفحك لا يدعم الإشعارات');return}
+  Notification.requestPermission().then(p=>{if(p==='granted'){state.settings.notif=true;save();syncDrawer();toast('تم تفعيل الإشعارات 🔔');notifyCheck()}
+  else toast('لم يُمنح إذن الإشعارات')})};
+$('#notifTest').onclick=()=>{if('Notification' in window&&Notification.permission==='granted')
+  new Notification('وُدّ 🌿',{body:'هكذا ستصلك تذكيرات الذكريات الجميلة 💚'});else toast('فعّل الإشعارات أولًا من ☰')};
 $('#exportBtn').onclick=()=>{const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));
-  a.download='wudd-backup.json';a.click()};
+  a.download='wudd-backup.json';a.click();toast('تم التصدير ⬇️')};
+$('#wipeBtn').onclick=()=>{if(confirm('سيتم حذف جميع بياناتك نهائيًا. متأكد؟')){
+  state={people:[],memories:[],occasions:[],cats:[],notified:[],settings:state.settings};save();renderAll();closeDrawer();toast('تم المسح 🗑️')}};
+$('#cardClose').onclick=()=>$('#cardModal').classList.remove('open');
+$('#cardShare').onclick=async()=>{if(await shareImg(curCard))toast('تمت المشاركة 💚')};
+$('#cardDl').onclick=()=>dlImg(curCard,'wudd-card.png');
+$('#e-close').onclick=()=>$('#editOccModal').classList.remove('open');
+$('#sh-close').onclick=()=>$('#shareOccModal').classList.remove('open');
+$('#sh-share').onclick=async()=>{const o=occ(curShareOcc);if(!o)return;
+  if(await shareImg(await drawOccCard(o,$('#sh-thanks').value)))toast('تمت المشاركة 💚')};
+$('#sh-dl').onclick=async()=>{const o=occ(curShareOcc);if(!o)return;
+  dlImg(await drawOccCard(o,$('#sh-thanks').value),'wudd-occasion-A4.png')};
+$('#p-save').onclick=()=>{const n=$('#p-name').value.trim();if(!n)return;
+  state.people.push({id:uid(),name:n,relation:$('#p-rel').value});save();renderAll();$('#p-name').value='';toast('أُضيف '+n+' 💚')};
+$('#nc-add').onclick=()=>{const n=$('#nc-name').value.trim();if(!n)return;
+  if(allCats().includes(n)){toast('المناسبة موجودة مسبقًا');return}
+  state.cats.push(n);save();fillOccSelects();$('#o-cat').value=n;$('#nc-name').value='';toast('أُضيفت مناسبة «'+n+'» 📅')};
+$('#o-add').onclick=()=>{const d=$('#o-date').value||todayISO();
+  state.occasions.push({id:uid(),cat:$('#o-cat').value,date:d,desc:$('#o-desc').value.trim(),status:'active'});
+  save();renderAll();$('#o-desc').value='';toast('أُضيفت المناسبة 📅')};
+$('#e-save').onclick=()=>{const o=occ(editingOcc);if(!o)return;
+  o.cat=$('#e-cat').value;o.date=$('#e-date').value;o.desc=$('#e-desc').value.trim();
+  save();renderAll();$('#editOccModal').classList.remove('open');toast('تم التعديل ✏️')};
 
+/* ===== تفويض النقر ===== */
 document.addEventListener('click',e=>{
-  if(e.target.dataset.type!==undefined&&e.target.dataset.type!==null&&e.target.hasAttribute('data-type')){filter.type=e.target.dataset.type;renderMem()}
-  if(e.target.hasAttribute('data-dir')){filter.dir=e.target.dataset.dir;renderMem()}
-  if(e.target.hasAttribute('data-open-person')){filter.person=e.target.dataset.openPerson;show('mem')}
-  if(e.target.closest('.chip.active')&&filter.person&&e.target.closest('#screen-mem')&&e.target.textContent.includes('✕')){filter.person=null;renderMem()}
-  const dm=e.target.closest('[data-del-mem]');
-  if(dm&&confirm('حذف هذه اللمسة؟')){state.memories=state.memories.filter(m=>m.id!==dm.dataset.delMem);save();renderAll()}
+  const st=e.target.closest('[data-t]');if(st){curType=st.dataset.t;
+    st.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===st));updateTypeUI();return}
+  const sd=e.target.closest('[data-d]');if(sd){curDir=sd.dataset.d;
+    sd.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===sd));return}
+  const om=e.target.closest('[data-open-mem]');if(om){openMemD(om.dataset.openMem);return}
   const dp=e.target.closest('[data-del-person]');
-  if(dp&&confirm('حذف الشخص وجميع لمساته؟')){state.people=state.people.filter(p=>p.id!==dp.dataset.delPerson);
+  if(dp){if(confirm('حذف الشخص وجميع هداياه؟')){state.people=state.people.filter(p=>p.id!==dp.dataset.delPerson);
     state.memories=state.memories.filter(m=>m.person!==dp.dataset.delPerson);
-    if(filter.person===dp.dataset.delPerson)filter.person=null;save();renderAll()}
-  if(e.target.id==='addPersonBtn')openPerson();
-  if(e.target.id==='seedBtn')seed();
+    if(filter.person===dp.dataset.delPerson)filter.person=null;save();renderAll()}return}
+  const so=e.target.closest('[data-share-occ]');if(so){openShareOcc(so.dataset.shareOcc);return}
+  const eo=e.target.closest('[data-edit-occ]');if(eo){openEditOcc(eo.dataset.editOcc);return}
+  const en=e.target.closest('[data-end-occ]');if(en){toggleEnd(en.dataset.endOcc);return}
+  const docc=e.target.closest('[data-del-occ]');
+  if(docc){if(confirm('حذف المناسبة؟ (تبقى الهدايا بدون مناسبة)')){
+    state.occasions=state.occasions.filter(o=>o.id!==docc.dataset.delOcc);
+    state.memories.forEach(m=>{if(m.occasion===docc.dataset.delOcc)m.occasion=''});
+    if(filter.occ===docc.dataset.delOcc)filter.occ=null;save();renderAll();
+    if(curScreen==='occd')show('occ')}return}
+  const oo=e.target.closest('[data-open-occ]');if(oo){openOccPage(oo.dataset.openOcc);return}
+  if(e.target.closest('#seedBtn')){seed();return}
+  if(e.target.closest('#od-back')){show('occ');return}
+  if(e.target.closest('#od-add')){const o=occ(curOcc);openAdd('occd',{occCat:o?o.cat:''});return}
+  if(e.target.closest('#od-share')){openShareOcc(curOcc);return}
+  if(e.target.closest('#od-edit')){openEditOcc(curOcc);return}
+  if(e.target.closest('#od-end')){toggleEnd(curOcc);return}
+  if(e.target.closest('#md-back')){show(memdReturn);return}
+  if(e.target.closest('#md-edit')){openAdd('memd',{edit:curMemD});return}
+  if(e.target.closest('#md-share')){openCard(curMemD);return}
+  if(e.target.closest('#md-del')){if(confirm('حذف هذه الهدية؟')){
+    state.memories=state.memories.filter(m=>m.id!==curMemD);save();renderAll();show(memdReturn)}return}
+  if(e.target.closest('#a-cancel')){editingMem=null;show(addReturn);return}
+  if(e.target.closest('#a-qp-add')){const n=$('#a-qp-name').value.trim();if(!n)return;
+    const p={id:uid(),name:n,relation:'أخرى'};state.people.push(p);save();fillAddSelects();$('#a-person').value=p.id;
+    $('#a-qp-name').value='';renderPeople();toast('أُضيف '+n+' 💚');return}
+  if(e.target.closest('#a-save')){const t=$('#a-title').value.trim(),pid=$('#a-person').value,d=$('#a-date').value;
+    if(!t||!pid||!d)return toast('أكمل الحقول الأساسية ✍️');
+    const occCat=$('#a-occ').value;let occId='';
+    if(occCat){const inst=[...state.occasions].filter(o=>o.cat===occCat)
+      .sort((a,b)=>((a.status==='active'?0:1)-(b.status==='active'?0:1))||b.date.localeCompare(a.date))[0];
+      occId=inst?inst.id:''}
+    const data={person:pid,type:curType,dir:curDir,title:t,occasion:occId,occCat,date:d,
+      value:curType==='gift'?$('#a-value').value:'',content:curType==='msg'?$('#a-content').value.trim():'',
+      place:curType==='moment'?$('#a-place').value.trim():'',note:$('#a-note').value.trim()};
+    if(editingMem){const id=editingMem;Object.assign(state.memories.find(m=>m.id===id),data);
+      save();renderAll();editingMem=null;curMemD=id;show('memd');toast('تم تعديل الهدية ✏️')}
+    else{state.memories.push({id:uid(),...data});save();renderAll();show(addReturn);toast('حُفظت الهدية 💚')}
+    return}
+  const t2=e.target.closest('[data-type]');if(t2){filter.type=t2.dataset.type;renderMem();return}
+  const dr=e.target.closest('[data-dir]');if(dr){filter.dir=dr.dataset.dir;renderMem();return}
+  const pr=e.target.closest('[data-prel]');if(pr){pfilter.rel=pr.dataset.prel;renderPeople();return}
+  if(e.target.closest('[data-clear-person]')){filter.person=null;renderMem();return}
+  if(e.target.closest('[data-clear-occ]')){filter.occ=null;renderMem();return}
+  const op=e.target.closest('[data-open-person]');if(op){filter.person=op.dataset.openPerson;show('mem');return}
 });
-document.addEventListener('input',e=>{if(e.target.id==='search'){filter.q=e.target.value;renderMem();
-  const s=$('#search');s.focus();s.setSelectionRange(s.value.length,s.value.length)}});
+document.addEventListener('input',e=>{
+  if(e.target.id==='search'){filter.q=e.target.value;renderMem();const s=$('#search');s.focus();s.setSelectionRange(s.value.length,s.value.length)}
+  if(e.target.id==='p-search'){pfilter.q=e.target.value;renderPeople()}});
 
 function seed(){const iso=(y,off)=>{const d=new Date();d.setFullYear(d.getFullYear()-y);d.setDate(d.getDate()+off);return d.toISOString().slice(0,10)};
   const p1={id:uid(),name:'أمي',relation:'عائلة'},p2={id:uid(),name:'خالد',relation:'صديق'},p3={id:uid(),name:'نورة',relation:'عائلة'};
-  state.people.push(p1,p2,p3);
+  const o1={id:uid(),cat:'عيد الفطر',date:iso(0,-80),status:'ended',desc:'عيدية ولمة العائلة في بيت الجد'};
+  const o2={id:uid(),cat:'تخرج',date:iso(2,10),status:'ended',desc:'حفل تخرج خالد'};
+  const o3={id:uid(),cat:'زواج',date:iso(0,40),status:'active',desc:'زواج نورة — إن شاء الله'};
+  state.people.push(p1,p2,p3);state.occasions.push(o1,o2,o3);
   state.memories.push(
-    {id:uid(),person:p1.id,type:'gift',dir:'received',title:'شال صوفي دافئ',occasion:'عيد الأم',date:iso(1,3),value:'',note:'لفّته بيديها وضمّتني طويلًا'},
-    {id:uid(),person:p2.id,type:'word',dir:'received',title:'رسالة طويلة بعد نجاحي',occasion:'تخرجي',date:iso(2,10),value:'',note:'كلمات لا تُنسى'},
-    {id:uid(),person:p3.id,type:'gift',dir:'given',title:'كتاب تحبه',occasion:'عيد ميلادها',date:iso(0,-40),value:'85',note:''},
-    {id:uid(),person:p1.id,type:'moment',dir:'given',title:'عشاء مفاجئ أخذتها إليه',occasion:'بدون مناسبة',date:iso(0,-15),value:'',note:'ضحكتها كانت أجمل هدية'},
-    {id:uid(),person:p2.id,type:'moment',dir:'received',title:'وقف معي يوم انتقالي للبيت الجديد',occasion:'الانتقال',date:iso(3,25),value:'',note:''});
-  save();renderAll();toast('تم تحميل البيانات التجريبية ✨')}
+    {id:uid(),person:p1.id,type:'gift',dir:'received',title:'عيدية وشال صوفي دافئ',occasion:o1.id,occCat:'عيد الفطر',date:iso(0,-80),value:'',content:'',place:'',note:'ضمّتني طويلًا وقتها'},
+    {id:uid(),person:p2.id,type:'msg',dir:'received',title:'رسالة تهنئة طويلة',occasion:o2.id,occCat:'تخرج',date:iso(2,10),value:'',content:'صديقي، فرحتك فرحتي... الله يبارك لك.',place:'',note:'كلمات لا تُنسى'},
+    {id:uid(),person:p3.id,type:'gift',dir:'given',title:'طقم ذهب',occasion:o3.id,occCat:'زواج',date:iso(0,-5),value:'850',content:'',place:'',note:''},
+    {id:uid(),person:p1.id,type:'moment',dir:'given',title:'عشاء مفاجئ أخذتها إليه',occasion:'',occCat:'',date:iso(0,-15),value:'',content:'',place:'مطعم البحر',note:'ضحكتها كانت أجمل هدية'},
+    {id:uid(),person:p2.id,type:'moment',dir:'received',title:'وقف معي يوم انتقالي للبيت الجديد',occasion:'',occCat:'',date:iso(3,25),value:'',content:'',place:'',note:''});
+  save();renderAll();notifyCheck();toast('تم تحميل البيانات التجريبية ✨')}
 
-renderAll();
+$('#o-date').value=todayISO();
+renderAll();notifyCheck();
 </script>
 </body>
 </html>
